@@ -114,5 +114,7 @@ SEO: Uso de tags <title> e estrutura semântica para indexação de conteúdo.
 Desempenho: Uso de CDN para CSS (Tailwind), otimização simulada de imagens via placeholders URL e o atributo loading="lazy".
 
 Autor: Marco Aurélio Fernandes Figueira
+
 Data: Outubro/2025
+
 Repositório: https://github.com/MarcoF90tech/plataforma.ong.html
