@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semente do Futuro - Plataforma de Gestão ONG</title>
+    <!-- Carregamento do Tailwind CSS para layout responsivo e design system -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Base para estética e tipografia */
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+        .nav-link { transition: all 0.3s; }
+        .nav-link.active { border-bottom: 2px solid #0056b3; font-weight: 700; color: #0056b3; }
+        /* Estilos customizados para o formulário */
+        .input-group label { font-weight: 600; margin-bottom: 4px; display: block; }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #0056b3;
+            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ESTRUTURA SEMÂNTICA: HEADER E NAVEGAÇÃO -->
+    <header class="bg-white shadow-md sticky top-0 z-10" role="banner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logotipo e Título -->
+                <a href="#" class="flex items-center space-x-2" onclick="showView('home'); return false;">
+                    <svg class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7v10m0-10h16M12 4v16"/>
+                    </svg>
+                    <span class="text-2xl font-bold text-gray-800">Semente do Futuro</span>
+                </a>
+
+                <!-- Navegação Principal (Mobile-First) -->
+                <nav class="hidden md:flex space-x-8" role="navigation" aria-label="Menu principal">
+                    <button class="nav-link px-3 py-2 text-gray-600 hover:text-blue-600" data-view="home">Início</button>
+                    <button class="nav-link px-3 py-2 text-gray-600 hover:text-blue-600" data-view="projetos">Projetos</button>
+                    <button class="nav-link px-3 py-2 text-gray-600 hover:text-blue-600" data-view="cadastro">Voluntariado</button>
+                    <a href="#contato" class="nav-link px-3 py-2 text-gray-600 hover:text-blue-600">Contato</a>
+                </nav>
+
+                <!-- Botão de Doação (Destacado) -->
+                <a href="#" onclick="showView('projetos'); return false;" class="hidden md:block bg-green-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-green-600 transition duration-300">
+                    Doar Agora
+                </a>
+                
+                <!-- Botão de Menu Mobile (para acessibilidade) -->
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Menu Mobile (oculto por padrão) -->
+            <div class="md:hidden" id="mobile-menu" aria-label="Menu principal móvel">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                    <button class="nav-link text-gray-600 hover:bg-gray-50 px-3 py-2 rounded-md text-base font-medium" data-view="home">Início</button>
+                    <button class="nav-link text-gray-600 hover:bg-gray-50 px-3 py-2 rounded-md text-base font-medium" data-view="projetos">Projetos</button>
+                    <button class="nav-link text-gray-600 hover:bg-gray-50 px-3 py-2 rounded-md text-base font-medium" data-view="cadastro">Voluntariado</button>
+                    <a href="#contato" class="nav-link text-gray-600 hover:bg-gray-50 px-3 py-2 rounded-md text-base font-medium">Contato</a>
+                    <a href="#" onclick="showView('projetos'); return false;" class="bg-green-500 text-white px-4 py-2 rounded-lg text-center font-semibold hover:bg-green-600 transition duration-300 mt-2">Doar Agora</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ESTRUTURA SEMÂNTICA: CONTEÚDO PRINCIPAL -->
+    <main class="flex-grow pt-8 pb-16" role="main" id="app-content">
+
+        <!-- 1. PÁGINA INICIAL (index.html SIMULADA) -->
+        <section id="home-view" class="view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-6 text-center">Semente do Futuro: Plantando Ações, Colhendo Transformação</h1>
+            
+            <!-- ÁREA INSTITUCIONAL: Missão, Visão e Valores -->
+            <section class="grid md:grid-cols-3 gap-8 mb-12" aria-labelledby="missao-titulo">
+                <h2 id="missao-titulo" class="sr-only">Missão, Visão e Valores</h2>
+                <article class="p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300" role="region" aria-label="Nossa Missão">
+                    <h3 class="text-2xl font-semibold text-blue-600 mb-3">Missão</h3>
+                    <p class="text-gray-600">Promover a inclusão social e educacional de jovens em vulnerabilidade, fornecendo ferramentas para que se tornem agentes de mudança em suas comunidades.</p>
+                </article>
+                <article class="p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300" role="region" aria-label="Nossa Visão">
+                    <h3 class="text-2xl font-semibold text-blue-600 mb-3">Visão</h3>
+                    <p class="text-gray-600">Ser reconhecida como a principal ONG de capacitação juvenil no Brasil até 2030, replicando nosso modelo em cinco estados.</p>
+                </article>
+                <article class="p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300" role="region" aria-label="Nossos Valores">
+                    <h3 class="text-2xl font-semibold text-blue-600 mb-3">Valores</h3>
+                    <ul class="list-disc list-inside text-gray-600">
+                        <li>Transparência</li>
+                        <li>Empatia</li>
+                        <li>Inovação</li>
+                        <li>Comprometimento</li>
+                    </ul>
+                </article>
+            </section>
+
+            <!-- CONQUISTAS E HISTÓRICO -->
+            <section class="bg-blue-50 p-8 rounded-xl mb-12" aria-labelledby="conquistas-titulo">
+                <h2 id="conquistas-titulo" class="text-3xl font-bold text-gray-800 mb-4">Nossas Conquistas</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                    <div class="p-4 bg-white rounded-lg shadow">
+                        <p class="text-4xl font-extrabold text-blue-600">1200+</p>
+                        <p class="text-sm text-gray-500">Jovens Capacitados</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg shadow">
+                        <p class="text-4xl font-extrabold text-blue-600">95%</p>
+                        <p class="text-sm text-gray-500">Taxa de Sucesso</p>
+                    </div>
+                     <div class="p-4 bg-white rounded-lg shadow">
+                        <p class="text-4xl font-extrabold text-blue-600">50+</p>
+                        <p class="text-sm text-gray-500">Empresas Parceiras</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg shadow">
+                        <p class="text-4xl font-extrabold text-blue-600">10</p>
+                        <p class="text-sm text-gray-500">Anos de História</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- GALERIA (Figura Semântica) -->
+            <section class="mb-12" aria-labelledby="galeria-titulo">
+                <h2 id="galeria-titulo" class="text-3xl font-bold text-gray-800 mb-4">Galeria de Atividades</h2>
+                <figure class="rounded-xl overflow-hidden shadow-xl">
+                    <img src="https://placehold.co/1200x500/007bff/ffffff?text=Crianças+em+Oficina+Tecnológica" alt="Jovens participando de uma oficina de programação em um laboratório." class="w-full h-auto" loading="lazy">
+                    <figcaption class="bg-gray-100 p-4 text-center text-gray-600">
+                        Nossas oficinas promovem o desenvolvimento de habilidades do século XXI.
+                    </figcaption>
+                </figure>
+            </section>
+
+            <!-- INFORMAÇÕES DE CONTATO (aside e endereço semântico) -->
+            <aside id="contato" class="bg-white p-6 rounded-xl shadow-lg" role="complementary" aria-labelledby="contato-titulo">
+                <h2 id="contato-titulo" class="text-2xl font-bold text-gray-800 mb-4">Fale Conosco</h2>
+                <address class="grid md:grid-cols-3 gap-4 text-gray-600">
+                    <div>
+                        <h3 class="font-semibold text-lg text-blue-600">Endereço</h3>
+                        <!-- Acessibilidade: Uso da tag address -->
+                        <p>Rua da Esperança, 123 - Centro</p>
+                        <p>CEP: 12345-678, São Paulo - SP</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-blue-600">Telefone</h3>
+                        <p>(11) 98765-4321</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg text-blue-600">E-mail</h3>
+                        <p><a href="mailto:contato@sementedofuturo.org" class="hover:underline">contato@sementedofuturo.org</a></p>
+                    </div>
+                </address>
+            </aside>
+        </section>
+
+        <!-- 2. PÁGINA PROJETOS SOCIAIS (projetos.html SIMULADA) -->
+        <section id="projetos-view" class="view hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-10 text-center">Nossos Projetos e Como Ajudar</h1>
+
+            <!-- GESTÃO DE PROJETOS E INDICADORES DE IMPACTO -->
+            <section class="mb-12" aria-labelledby="lista-projetos-titulo">
+                <h2 id="lista-projetos-titulo" class="text-3xl font-bold text-gray-800 mb-6">Projetos Atuais</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Projeto 1 (Article Semântico) -->
+                    <article class="bg-white rounded-xl shadow-lg overflow-hidden" role="article" aria-labelledby="projeto-code-titulo">
+                        <img src="https://placehold.co/600x400/28a745/ffffff?text=Projeto+Code+Kids" alt="Crianças utilizando computadores em sala de aula." class="w-full h-48 object-cover" loading="lazy">
+                        <div class="p-5">
+                            <h3 id="projeto-code-titulo" class="text-xl font-semibold text-blue-600 mb-2">Code Kids</h3>
+                            <p class="text-gray-600 mb-4">Iniciação à programação e robótica para crianças de 8 a 12 anos em comunidades carentes.</p>
+                            <div class="space-y-2">
+                                <p class="text-sm font-medium text-gray-700">Impacto: <span class="text-green-600 font-bold">150 alunos</span></p>
+                                <p class="text-sm font-medium text-gray-700">Metas:</p>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-green-500 h-2.5 rounded-full" style="width: 80%" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Projeto 2 -->
+                    <article class="bg-white rounded-xl shadow-lg overflow-hidden" role="article" aria-labelledby="projeto-arte-titulo">
+                        <img src="https://placehold.co/600x400/ffc107/333333?text=Oficina+de+Artes" alt="Jovens pintando um mural em grupo." class="w-full h-48 object-cover" loading="lazy">
+                        <div class="p-5">
+                            <h3 id="projeto-arte-titulo" class="text-xl font-semibold text-blue-600 mb-2">Arte em Movimento</h3>
+                            <p class="text-gray-600 mb-4">Oficinas de teatro, dança e música como ferramentas de expressão e desenvolvimento socioemocional.</p>
+                            <div class="space-y-2">
+                                <p class="text-sm font-medium text-gray-700">Impacto: <span class="text-green-600 font-bold">220 participantes</span></p>
+                                <p class="text-sm font-medium text-gray-700">Metas:</p>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-red-500 h-2.5 rounded-full" style="width: 55%" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    <!-- Projeto 3 -->
+                    <article class="bg-white rounded-xl shadow-lg overflow-hidden" role="article" aria-labelledby="projeto-lider-titulo">
+                        <img src="https://placehold.co/600x400/17a2b8/ffffff?text=Desenvolvimento+de+Lideranças" alt="Grupo de jovens em treinamento de liderança ao ar livre." class="w-full h-48 object-cover" loading="lazy">
+                        <div class="p-5">
+                            <h3 id="projeto-lider-titulo" class="text-xl font-semibold text-blue-600 mb-2">Jovem Líder</h3>
+                            <p class="text-gray-600 mb-4">Programa focado em cidadania, empreendedorismo e liderança comunitária para adolescentes.</p>
+                            <div class="space-y-2">
+                                <p class="text-sm font-medium text-gray-700">Impacto: <span class="text-green-600 font-bold">80 mentorados</span></p>
+                                <p class="text-sm font-medium text-gray-700">Metas:</p>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div class="bg-green-500 h-2.5 rounded-full" style="width: 90%" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ENGAJAMENTO DE VOLUNTÁRIOS (Aside Semântico) -->
+            <aside class="bg-blue-100 p-8 rounded-xl mb-12" role="complementary" aria-labelledby="voluntariado-titulo">
+                <h2 id="voluntariado-titulo" class="text-3xl font-bold text-gray-800 mb-4">Seja um Voluntário!</h2>
+                <p class="text-gray-700 mb-4">Sua energia e tempo são fundamentais para o sucesso de nossos projetos. Oferecemos oportunidades flexíveis em diversas áreas: tutoria, logística, comunicação e mais.</p>
+                <button onclick="showView('cadastro')" class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300">
+                    Ver Oportunidades e Cadastrar
+                </button>
+            </aside>
+
+            <!-- CAPTAÇÃO DE RECURSOS -->
+            <section class="bg-green-500 p-8 rounded-xl text-white" aria-labelledby="doacao-titulo">
+                <h2 id="doacao-titulo" class="text-3xl font-bold mb-4">Apoie Nossas Metas</h2>
+                <p class="mb-4">Sua doação garante a continuidade de projetos como o Code Kids. Acompanhe o progresso em tempo real:</p>
+                <div class="bg-green-600 p-4 rounded-lg">
+                    <p class="font-semibold mb-2">Meta de Captação Anual: R$ 50.000,00</p>
+                    <div class="w-full bg-gray-200 rounded-full h-4 mb-2 relative">
+                        <!-- JS atualiza a largura e o texto -->
+                        <div id="progresso-doacao" class="bg-yellow-400 h-4 rounded-full text-xs flex items-center justify-center font-bold text-gray-800" style="width: 70%;" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">70%</div>
+                    </div>
+                    <p class="text-lg">Arrecadado: <span id="valor-doado" class="font-extrabold">R$ 35.000,00</span></p>
+                </div>
+                <button class="mt-6 bg-yellow-400 text-gray-900 px-6 py-3 rounded-lg font-semibold hover:bg-yellow-500 transition duration-300">
+                    Doar e Receber Relatório de Transparência
+                </button>
+            </section>
+        </section>
+
+        <!-- 3. PÁGINA CADASTRO DE VOLUNTÁRIO (cadastro.html SIMULADA) -->
+        <section id="cadastro-view" class="view hidden max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-8 text-center">Cadastro de Voluntário</h1>
+            <p class="text-center text-gray-600 mb-8">Preencha o formulário para se juntar à nossa rede de apoio.</p>
+
+            <!-- FORMULÁRIO COMPLEXO E INTERATIVO -->
+            <!-- Acessibilidade: Uso de fieldset para agrupamento lógico -->
+            <form id="form-cadastro" class="bg-white p-8 rounded-xl shadow-lg space-y-6" action="#" method="POST">
+                
+                <fieldset class="border border-gray-200 p-4 rounded-lg space-y-4">
+                    <legend class="text-xl font-semibold text-blue-600 px-2">Dados Pessoais</legend>
+                    
+                    <!-- Nome Completo -->
+                    <div class="input-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required minlength="3" autocomplete="name">
+                    </div>
+
+                    <!-- E-mail -->
+                    <div class="input-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="seu.email@exemplo.com" required autocomplete="email">
+                    </div>
+
+                    <!-- CPF com MÁSCARA e VALIDAÇÃO NATIVA -->
+                    <div class="input-group">
+                        <label for="cpf">CPF</label>
+                        <input type="text" id="cpf" name="cpf" placeholder="999.999.999-99" required 
+                               pattern="\d{3}\.\d{3}\.\d{3}-\d{2}" title="Formato: 999.999.999-99" maxlength="14" autocomplete="off">
+                        <p class="text-xs text-gray-500 mt-1">Será usado apenas para emissão de certificado.</p>
+                    </div>
+                    
+                    <!-- Data de Nascimento -->
+                    <div class="input-group">
+                        <label for="nascimento">Data de Nascimento</label>
+                        <input type="date" id="nascimento" name="nascimento" required max="2007-12-31" title="Idade mínima de 18 anos">
+                    </div>
+
+                    <!-- Telefone com MÁSCARA e VALIDAÇÃO NATIVA -->
+                    <div class="input-group">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(99) 99999-9999" required 
+                               pattern="\(\d{2}\) \d{5}-\d{4}" title="Formato: (99) 99999-9999" maxlength="15" autocomplete="tel">
+                    </div>
+
+                </fieldset>
+
+                <fieldset class="border border-gray-200 p-4 rounded-lg space-y-4">
+                    <legend class="text-xl font-semibold text-blue-600 px-2">Endereço</legend>
+                    
+                    <!-- CEP com MÁSCARA e VALIDAÇÃO NATIVA -->
+                    <div class="input-group">
+                        <label for="cep">CEP</label>
+                        <input type="text" id="cep" name="cep" placeholder="99999-999" required 
+                               pattern="\d{5}-\d{3}" title="Formato: 99999-999" maxlength="9" autocomplete="postal-code">
+                    </div>
+
+                    <!-- Endereço Completo -->
+                    <div class="input-group">
+                        <label for="endereco">Endereço (Rua, Número, Bairro)</label>
+                        <input type="text" id="endereco" name="endereco" placeholder="Rua Exemplo, 100 - Bairro Feliz" required autocomplete="street-address">
+                    </div>
+                    
+                    <!-- Cidade -->
+                    <div class="input-group">
+                        <label for="cidade">Cidade</label>
+                        <input type="text" id="cidade" name="cidade" placeholder="Sua Cidade" required autocomplete="address-level2">
+                    </div>
+                    
+                    <!-- Estado -->
+                    <div class="input-group">
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado" required autocomplete="address-level1">
+                            <option value="">Selecione o Estado</option>
+                            <option value="SP">São Paulo</option>
+                            <option value="RJ">Rio de Janeiro</option>
+                            <option value="MG">Minas Gerais</option>
+                            <option value="PR">Paraná</option>
+                            <option value="SC">Santa Catarina</option>
+                            <option value="RS">Rio Grande do Sul</option>
+                            <!-- Adicionar mais estados conforme a necessidade -->
+                        </select>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="w-full bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition duration-300">
+                    Enviar Candidatura
+                </button>
+                <div id="status-message" class="mt-4 p-3 bg-blue-100 text-blue-800 rounded-lg hidden" role="status"></div>
+            </form>
+        </section>
+    </main>
+
+    <!-- ESTRUTURA SEMÂNTICA: FOOTER -->
+    <footer class="bg-gray-800 text-white mt-12 py-8" role="contentinfo">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Coluna 1: Informações Legais -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Institucional</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-blue-400">Transparência</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Estatuto e Documentos</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Termos de Uso</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 2: Engajamento -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Participe</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" onclick="showView('cadastro'); return false;" class="hover:text-blue-400">Seja Voluntário</a></li>
+                        <li><a href="#" onclick="showView('projetos'); return false;" class="hover:text-blue-400">Como Doar</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Newsletter</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3: Comunicação -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Fique Conectado</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-blue-400">Blog e Notícias</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Imprensa</a></li>
+                        <li><a href="mailto:contato@sementedofuturo.org" class="hover:text-blue-400">contato@sementedofuturo.org</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 4: Redes Sociais -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Siga-nos</h4>
+                    <div class="flex space-x-4 justify-center md:justify-start">
+                        <!-- Ícones de Redes Sociais (Acessibilidade: aria-label) -->
+                        <a href="#" aria-label="Link para o Facebook" class="text-xl hover:text-blue-400">F</a>
+                        <a href="#" aria-label="Link para o Instagram" class="text-xl hover:text-blue-400">I</a>
+                        <a href="#" aria-label="Link para o LinkedIn" class="text-xl hover:text-blue-400">L</a>
+                    </div>
+                </div>
+            </div>
+            
+            <p class="mt-8 pt-4 border-t border-gray-700 text-sm text-center">
+                &copy; 2024 Semente do Futuro. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT DINÂMICO E INTERATIVIDADE -->
+    <script>
+        // MÁSCARAS DE INPUT PARA CPF, TELEFONE E CEP
+        // Implementação de funcionalidades interativas e dinâmicas com JavaScript
+        
+        // Função utilitária para aplicar máscara de CPF: 999.999.999-99
+        function maskCPF(value) {
+            value = value.replace(/\D/g, ""); // Remove tudo que não for dígito
+            value = value.replace(/(\d{3})(\d)/, "$1.$2");
+            value = value.replace(/(\d{3})(\d)/, "$1.$2");
+            value = value.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+            return value;
+        }
+
+        // Função utilitária para aplicar máscara de Telefone: (99) 99999-9999
+        function maskPhone(value) {
+            value = value.replace(/\D/g, ""); // Remove tudo que não for dígito
+            value = value.replace(/^(\d{2})(\d)/g, "($1) $2");
+            value = value.replace(/(\d{5})(\d)/, "$1-$2");
+            return value;
+        }
+
+        // Função utilitária para aplicar máscara de CEP: 99999-999
+        function maskCEP(value) {
+            value = value.replace(/\D/g, ""); // Remove tudo que não for dígito
+            value = value.replace(/^(\d{5})(\d)/, "$1-$2");
+            return value;
+        }
+
+        // Função principal para aplicar todas as máscaras
+        function applyMasks() {
+            const cpfInput = document.getElementById('cpf');
+            const telefoneInput = document.getElementById('telefone');
+            const cepInput = document.getElementById('cep');
+
+            // Listeners para CPF
+            if (cpfInput) {
+                cpfInput.addEventListener('input', (e) => {
+                    e.target.value = maskCPF(e.target.value);
+                });
+            }
+
+            // Listeners para Telefone
+            if (telefoneInput) {
+                telefoneInput.addEventListener('input', (e) => {
+                    e.target.value = maskPhone(e.target.value);
+                });
+            }
+
+            // Listeners para CEP
+            if (cepInput) {
+                cepInput.addEventListener('input', (e) => {
+                    e.target.value = maskCEP(e.target.value);
+                });
+            }
+        }
+
+        // LÓGICA DE TROCA DE VISUALIZAÇÃO (Simulação de Páginas)
+        const views = {
+            'home': 'home-view',
+            'projetos': 'projetos-view',
+            'cadastro': 'cadastro-view'
+        };
+
+        function showView(viewName) {
+            // Esconde todas as views
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.add('hidden');
+            });
+
+            // Mostra a view solicitada
+            const targetViewId = views[viewName];
+            if (targetViewId) {
+                document.getElementById(targetViewId).classList.remove('hidden');
+            }
+
+            // Atualiza o estado ativo na navegação
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelectorAll(`[data-view="${viewName}"]`).forEach(link => {
+                link.classList.add('active');
+            });
+            
+            // Fecha o menu mobile se estiver aberto
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        // EVENTOS GLOBAIS
+        document.addEventListener('DOMContentLoaded', () => {
+            // Inicializa a aplicação na página inicial
+            showView('home');
+            
+            // Aplica as máscaras nos campos do formulário
+            applyMasks();
+
+            // Configura o evento para os botões de navegação
+            document.querySelectorAll('[data-view]').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const viewName = e.target.getAttribute('data-view');
+                    showView(viewName);
+                });
+            });
+
+            // Lógica para o menu mobile
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+            });
+
+            // Simulação de envio de formulário
+            const formCadastro = document.getElementById('form-cadastro');
+            const statusMessage = document.getElementById('status-message');
+            
+            formCadastro.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Validação nativa do HTML5 é acionada aqui
+                if (formCadastro.checkValidity()) {
+                    statusMessage.textContent = 'Candidatura enviada com sucesso! Agradecemos o seu interesse.';
+                    statusMessage.classList.remove('hidden', 'bg-blue-100', 'text-blue-800');
+                    statusMessage.classList.add('bg-green-100', 'text-green-800');
+                    formCadastro.reset(); // Limpa o formulário após o sucesso
+                } else {
+                    // Se a validação nativa falhar, o browser mostra as mensagens de erro
+                    statusMessage.textContent = 'Por favor, corrija os campos destacados em vermelho.';
+                    statusMessage.classList.remove('hidden', 'bg-green-100', 'text-green-800');
+                    statusMessage.classList.add('bg-blue-100', 'text-blue-800');
+                }
+                statusMessage.classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
+
